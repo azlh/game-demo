@@ -1,16 +1,87 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing: border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-body{
-    background: #111;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
+
+body {
+  background: #1a1a1a;
+  color: #eee;
+  font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+  padding: 16px;
 }
-#gameCanvas{
-    border:2px solid #fff;
-    background:#222;
+
+#app {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
 }
+
+/* 上方 12 个区域：实线边框 */
+.regions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.region {
+  border: 2px solid #888;          /* 实线边框 */
+  background: #262626;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 160px;
+  align-content: flex-start;
+  border-radius: 6px;
+}
+
+.region-label {
+  width: 100%;
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+/* 竖立长方形，宽高比 2:3（30 x 45） */
+.block {
+  width: 30px;
+  height: 45px;
+  background: #3b82f6;
+  color: #fff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;               /* 允许指针拖拽，避免移动端滚动干扰 */
+}
+
+.block:active {
+  cursor: grabbing;
+}
+
+/* 底部长条空白区：虚线边框 */
+.drop-zone {
+  position: relative;
+  border: 2px dashed #f59e0b;       /* 虚线边框 */
+  background: #222;
+  min-height: 240px;
+  border-radius: 6px;
+}
+
+.zone-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 14px;
+  pointer-events: none;            /* 不阻挡拖拽 */
+  z-index: 0;
+}
+/* （注：内容由AI生成） */

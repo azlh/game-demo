@@ -1,14 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game01 Demo</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game01 Demo - 方块拖拽摆放</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="gameCanvas"></canvas>
+  <div id="app">
+    <!-- 上方 12 个实线区域，由 main.js 按数量生成方块 -->
+    <div id="topArea" class="regions-grid"></div>
 
-    <script src="main.js"></script>
+    <!-- 底部虚线空白区：可自由摆放；拖到区外自动归位 -->
+    <div id="dropZone" class="drop-zone">
+      <div class="zone-hint">底部空白区：把方块拖到这里可自由摆放；松手在区外则自动回到原区域</div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
 </body>
 </html>
