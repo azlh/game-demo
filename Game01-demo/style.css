@@ -277,14 +277,20 @@ body {
   z-index: 0;
 }
 
-/* ============ 移动端 / 竖屏：单列布局，区域内横向滑动查看 ============ */
+/* ============ 移动端 / 竖屏：中间两列，首尾通栏，区域内横向滑动 ============ */
 @media (max-width: 768px), (orientation: portrait) {
   body { padding: 10px; }
 
   .regions-grid {
-    grid-template-columns: 1fr;    /* 每行一个区域 */
+    grid-template-columns: repeat(2, 1fr);   /* 中间每行两个区域 */
     gap: 10px;
     margin-bottom: 12px;
+  }
+
+  /* 第一个、最后一个区域通栏占一整行 */
+  .region:first-child,
+  .region:last-child {
+    grid-column: 1 / -1;
   }
 
   .region {
@@ -292,6 +298,7 @@ body {
     overflow-x: auto;             /* 显示不全的横向滑动 */
     overflow-y: hidden;
     min-height: 0;
+    touch-action: pan-x;          /* 允许手指横向滑动滚动区域 */
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
   }
@@ -299,12 +306,17 @@ body {
   .region-label {
     flex: 0 0 auto;
     width: auto;
-    margin: 0 10px 0 0;
+    margin: 0 8px 0 0;
     align-self: center;
+    font-size: 11px;
   }
 
   .region .block {
     flex: 0 0 auto;               /* 方块不被压缩，按原尺寸横向排列 */
+    width: 26px;                  /* 移动端略缩小，每行多显示几个 */
+    height: 39px;
+    font-size: 11px;
+    touch-action: pan-x;           /* 放开横向触摸，交由区域滚动 */
   }
 
   .drop-zone { min-height: 200px; }

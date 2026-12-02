@@ -486,7 +486,10 @@ function onPointerDown(e) {
     initLeft, initTop,
   };
 
-  try { block.setPointerCapture(e.pointerId); } catch (_) {}
+  // 仅鼠标捕获指针；触摸/笔不捕获，保留区域原生横向滚动能力
+  if (e.pointerType === 'mouse') {
+    try { block.setPointerCapture(e.pointerId); } catch (_) {}
+  }
   block.addEventListener('pointermove', onPointerMove);
   block.addEventListener('pointerup', onPointerUp);
   block.addEventListener('pointercancel', onPointerUp);
