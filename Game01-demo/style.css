@@ -316,7 +316,7 @@ body {
     width: 26px;                  /* 移动端略缩小，每行多显示几个 */
     height: 39px;
     font-size: 11px;
-    touch-action: pan-x;           /* 放开横向触摸，交由区域滚动 */
+    touch-action: none;            /* 按住方块即进入拖拽，不被浏览器滚动接管 */
   }
 
   .drop-zone { min-height: 200px; }

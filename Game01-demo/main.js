@@ -486,10 +486,8 @@ function onPointerDown(e) {
     initLeft, initTop,
   };
 
-  // 仅鼠标捕获指针；触摸/笔不捕获，保留区域原生横向滚动能力
-  if (e.pointerType === 'mouse') {
-    try { block.setPointerCapture(e.pointerId); } catch (_) {}
-  }
+  // 捕获指针：手指/鼠标移动移出方块时，事件仍持续派发给被拖拽方块，避免拖拽中断
+  try { block.setPointerCapture(e.pointerId); } catch (_) {}
   block.addEventListener('pointermove', onPointerMove);
   block.addEventListener('pointerup', onPointerUp);
   block.addEventListener('pointercancel', onPointerUp);
