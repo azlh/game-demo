@@ -46,6 +46,7 @@ body {
 
 /* 竖立长方形，宽高比 2:3（30 x 45）：白底黑字 */
 .block {
+  position: relative;               /* 附加部件（角/爪/翅/腿）以此为定位父级 */
   width: 30px;
   height: 45px;
   background: #fff;
@@ -153,6 +154,332 @@ body {
   box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.35);
 }
 
+/* 51 凵：顶部中间 1/3 缺口，左/右/下保留，土黄色（最浅） */
+.shape-kan {
+  clip-path: polygon(0 0, 33% 0, 33% 30%, 67% 30%, 67% 0, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 0 1px #c9a86a) drop-shadow(0 0 1px #c9a86a);
+}
+
+/* 52 土：屋身保留，顶部尖角三角屋顶，深土色 */
+.shape-tri1 {
+  clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+  filter: drop-shadow(0 0 1px #a9824a) drop-shadow(0 0 1px #a9824a);
+}
+
+/* 53 𠂤：屋身保留，顶部两个合并三角，土褐色 */
+.shape-tri2 {
+  clip-path: polygon(25% 0, 50% 38%, 75% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+  filter: drop-shadow(0 0 1px #8a6234) drop-shadow(0 0 1px #8a6234);
+}
+
+/* 54 山：屋身保留，顶部三个合并三角（山峰），褐色 */
+.shape-tri3 {
+  clip-path: polygon(16% 0, 33% 38%, 50% 0, 67% 38%, 84% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+  filter: drop-shadow(0 0 1px #6f4a24) drop-shadow(0 0 1px #6f4a24);
+}
+
+/* 55 厂：右下角缺口，咖啡色（最深） */
+.shape-chang {
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 55% 55%, 55% 100%, 0 100%);
+  filter: drop-shadow(0 0 1px #553a22) drop-shadow(0 0 1px #553a22);
+}
+
+/* 56 石：灰色六边形，边框加粗 */
+.shape-hex {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  border-width: 2px;
+  filter: drop-shadow(0 0 1px #757575) drop-shadow(0 0 1px #757575);
+}
+
+/* 57 玉：玉绿色边框 + 微绿光（保持不变） */
+.shape-jade {
+  border-color: #3fa67a;
+  box-shadow: 0 0 8px 2px rgba(63, 166, 122, 0.35);
+}
+
+/* 58 金：金色粗边框（光点由粒子实现，不用光线） */
+.shape-gold {
+  border-color: #d4af37;
+  border-width: 2px;
+  box-shadow: 0 0 8px 2px rgba(212, 175, 55, 0.35);
+}
+
+/* 59 贝：扇贝形（顶部加宽、下方圆扇），淡粉粗边框 */
+.shape-shell {
+  clip-path: polygon(28% 0, 72% 0, 88% 18%, 100% 48%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 48%, 12% 18%);
+  filter: drop-shadow(0 0 1px #f4a7b9) drop-shadow(0 0 1px #f4a7b9);
+}
+
+/* 60 𡉅：海螺壳轮廓（顶部螺纹以小折线近似），橙色 */
+.shape-nautilus {
+  clip-path: polygon(50% 2%, 66% 0, 84% 14%, 97% 40%, 94% 76%, 74% 100%, 26% 100%, 6% 76%, 3% 40%, 16% 14%, 34% 0);
+  filter: drop-shadow(0 0 1px #e8833a) drop-shadow(0 0 1px #e8833a);
+}
+
+/* ============ 70–80 动物 / 形体类：轮廓 + 附加部件 ============ */
+
+/* 附加部件基础：绝对定位、不阻挡指针与拖拽 */
+.fx-app {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 70 虫：上下半圆胶囊，顶部两只闪动黑点（眼睛） */
+.shape-bug {
+  border-radius: 50% / 50%;
+  border-color: #5b4a3a;
+}
+.bug-eye {
+  width: 4px; height: 4px; background: #000; border-radius: 50%;
+  animation: eye-blink 1.6s ease-in-out infinite;
+}
+@keyframes eye-blink {
+  0%, 88%, 100% { opacity: 1; }
+  94% { opacity: 0.1; }
+}
+
+/* 71 牛：一对牛角，反复顶起 / 降下 */
+.shape-ox { border-color: #7a5230; }
+.ox-horn {
+  width: 6px; height: 9px; background: #7a5230;
+  border-radius: 6px 6px 0 0; transform-origin: bottom center;
+  animation: horn-bob 1.4s ease-in-out infinite;
+}
+@keyframes horn-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* 72 龙：龙头在上、龙尾在下，左右各两支龙爪摆动 */
+.shape-dragon { border-color: #2f5d44; }
+.dg-head {
+  left: 50%; top: -9px; width: 18px; height: 10px; margin-left: -9px;
+  background: #3f7d5a; border-radius: 8px 8px 4px 4px;
+}
+.dg-tail {
+  left: 50%; bottom: -10px; width: 8px; height: 12px; margin-left: -4px;
+  background: #3f7d5a; border-radius: 0 0 8px 8px;
+  transform-origin: top center; animation: tail-sway 1.2s ease-in-out infinite;
+}
+.dg-claw {
+  width: 6px; height: 8px; background: #2f5d44; border-radius: 2px;
+  transform-origin: center; animation: claw-sway 1s ease-in-out infinite;
+}
+.dg-claw-r { animation-delay: 0.25s; }
+@keyframes tail-sway {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes claw-sway {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
+}
+
+/* 73 马：右上马鬃，下方马尾摆动 */
+.shape-horse { border-color: #6b4423; }
+/* 马鬃：右上角连通 L 形（顶边右端 + 右边框上段，角上无缝相接） */
+.hs-mane {
+  top: -2px; right: -2px; width: 12px; height: 16px;
+  background: transparent;
+  border-top: 4px solid #6b4423;
+  border-right: 4px solid #6b4423;
+}
+.hs-tail {
+  left: 50%; bottom: -9px; width: 4px; height: 12px; margin-left: -2px;
+  background: #6b4423; border-radius: 3px;
+  transform-origin: top center; animation: tail-swing 1.3s ease-in-out infinite;
+}
+@keyframes tail-swing {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(16deg); }
+}
+
+/* 74 羊：一对盘状羊角，反复顶起 / 降下 */
+.shape-sheep { border-color: #8a6a45; }
+.shp-horn {
+  width: 8px; height: 8px; border: 2px solid #8a6a45; border-radius: 50%;
+  animation: horn-bob 1.4s ease-in-out infinite;
+}
+
+/* 75 鸟：左右一对翅膀扇动 */
+.shape-bird { border-color: #94a3b8; }
+.bd-wing {
+  top: 12px; width: 12px; height: 10px; background: #94a3b8; border-radius: 50%;
+  transform-origin: right center; animation: wing-flap 0.7s ease-in-out infinite;
+}
+.bd-wing-r { transform-origin: left center; }
+@keyframes wing-flap {
+  0%, 100% { transform: scaleY(1) rotate(0deg); }
+  50% { transform: scaleY(0.4) rotate(-18deg); }
+}
+
+/* 76 犭：顶部突出舌头的狗嘴，反复顶起 / 降下 */
+.shape-dog { border-color: #a9745a; }
+.dg-mouth {
+  left: 50%; top: -7px; width: 16px; height: 8px; margin-left: -8px;
+  background: #a9745a; border-radius: 6px 6px 3px 3px;
+}
+/* 红舌头从狗嘴向上伸出，并反复顶起 / 降下 */
+.dg-tongue {
+  left: 50%; top: -13px; width: 4px; height: 7px; margin-left: -2px;
+  background: #ef6b6b; border-radius: 2px 2px 1px 1px;
+  animation: horn-bob 1.2s ease-in-out infinite;
+}
+
+/* 77 𫧇：下方四只兽腿跑动 */
+.shape-beast { border-color: #5b4632; }
+.bs-leg {
+  bottom: -7px; width: 4px; height: 7px; background: #5b4632; border-radius: 2px;
+  animation: leg-run 0.5s ease-in-out infinite;
+}
+.bs-leg-2, .bs-leg-4 { animation-delay: 0.25s; }
+@keyframes leg-run {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* 78 甲：六角菱状，表面高亮闪动 */
+.shape-armor {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  border-color: #475569;
+}
+.ar-flash {
+  inset: 0; border-radius: inherit;
+  background: linear-gradient(120deg, transparent 32%, rgba(255, 255, 255, 0.75) 50%, transparent 68%);
+  animation: armor-flash 1.4s ease-in-out infinite;
+}
+@keyframes armor-flash {
+  0% { opacity: 0; }
+  40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 79 习：白色羽毛飘落（粒子） */
+.shape-feather { border-color: #cbd5e1; }
+.fx-feather {
+  width: 6px; height: 9px; background: #fff;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: feather-fall 1.6s ease-in forwards;
+}
+@keyframes feather-fall {
+  0% { opacity: 0.9; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 24px)) rotate(120deg); }
+}
+
+/* 80 𠂆：上方 + 左边加粗橙黄且连通无缝；右、下边框不加粗、不着色 */
+.shape-factory {
+  border-style: solid;
+  border-width: 2px 0 0 2px;
+  border-top-color: #f59e0b;
+  border-left-color: #f59e0b;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+}
+
+/* ============ 16–24 面部器官：眼 / 耳 / 口 / 舌 / 鼻 / 发 / 脑 / 臼 / 牙 ============ */
+
+/* 16 目：黑圆大眼 + 白色眼仁，周期性眨眼 */
+.eye-ball {
+  left: 50%; top: -12px; width: 16px; height: 16px; margin-left: -8px;
+  background: #111; border-radius: 50%;
+  animation: eye-blink 1.8s ease-in-out infinite;
+}
+.eye-ball::after {
+  content: ''; position: absolute; left: 4px; top: 3px;
+  width: 5px; height: 5px; background: #fff; border-radius: 50%;
+}
+@keyframes eye-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* 17 耳：大耳朵 */
+.ear {
+  left: 50%; top: -11px; width: 15px; height: 12px; margin-left: -7.5px;
+  background: #d9a08a; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+/* 18 口：大嘴（向下张开的弧形） */
+.org-mouth {
+  left: 50%; top: -10px; width: 16px; height: 8px; margin-left: -8px;
+  background: #7a3b3b; border-radius: 0 0 50% 50%;
+}
+
+/* 19 舌：大舌头左右摆动 */
+.tongue-big {
+  left: 50%; top: -12px; width: 8px; height: 12px; margin-left: -4px;
+  background: #ef6b6b; border-radius: 3px;
+  animation: tongue-wiggle 1s ease-in-out infinite;
+}
+@keyframes tongue-wiggle {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+/* 20 自：大鼻子晃动 */
+.nose {
+  left: 50%; top: -10px; width: 9px; height: 10px; margin-left: -4.5px;
+  background: #d9a08a; border-radius: 4px 4px 6px 6px;
+  animation: nose-sway 1.4s ease-in-out infinite;
+}
+@keyframes nose-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+/* 21 彡：三缕头发飘动 */
+.hair-strand {
+  top: -8px; width: 2px; height: 9px; background: #3a2a1a; border-radius: 2px;
+  animation: hair-sway 1.3s ease-in-out infinite;
+}
+@keyframes hair-sway {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* 22 囟：大脑晃动 */
+.brain {
+  left: 50%; top: -12px; width: 15px; height: 11px; margin-left: -7.5px;
+  background: #c97b8a; border-radius: 50%;
+  animation: brain-wobble 1.2s ease-in-out infinite;
+}
+@keyframes brain-wobble {
+  0%, 100% { transform: translateX(0) rotate(-4deg); }
+  50% { transform: translateX(1.5px) rotate(4deg); }
+}
+
+/* 23 臼：内陷（内阴影凹陷感） */
+.shape-socket {
+  border-color: #888;
+  box-shadow: inset 0 0 7px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* 24 亾：牙齿出现 */
+.teeth-row {
+  left: 50%; top: 7px; width: 18px; height: 8px; margin-left: -9px;
+  background: #fff; border: 1px solid #bbb; border-radius: 2px;
+  animation: teeth-appear 1.8s ease-in-out infinite;
+}
+@keyframes teeth-appear {
+  0% { opacity: 0; transform: scaleY(0); }
+  30% { opacity: 1; transform: scaleY(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 声波：扩散的空心环，可沿 dx/dy 方向移动 */
+.fx-wave {
+  background: transparent;
+  border: 1px solid #93c5fd;
+  border-radius: 50%;
+  animation: wave-out 0.7s ease-out forwards;
+}
+@keyframes wave-out {
+  0% { opacity: 0.9; transform: translate(0, 0) scale(0.3); }
+  100% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 10px)) scale(1.3); }
+}
+
 /* 光晕微点：缓慢飘散淡出 */
 .fx-glow {
   animation: glow-drift 0.8s ease-out forwards;
@@ -228,6 +555,31 @@ body {
   0%   { opacity: 0; transform: rotate(var(--rot, 45deg)) scale(0.3); }
   40%  { opacity: 0.9; transform: rotate(var(--rot, 45deg)) scale(1); }
   100% { opacity: 0; transform: rotate(var(--rot, 45deg)) scale(1.1); }
+}
+
+/* 凵：顶部缺口浮起的深色圆角小块，上飘淡出 */
+.fx-notch {
+  border-radius: 3px;
+  background: #2b2b2b;
+  animation: notch-lift 0.7s ease-out forwards;
+}
+
+@keyframes notch-lift {
+  0%   { opacity: 0.9; transform: translateY(0) scaleX(1); }
+  100% { opacity: 0; transform: translateY(-14px) scaleX(0.6); }
+}
+
+/* 海螺：底部声音波纹，向外扩散的空心环 */
+.fx-ripple {
+  background: transparent;
+  border: 1.5px solid #f0a05a;
+  border-radius: 50%;
+  animation: ripple-out 0.9s ease-out forwards;
+}
+
+@keyframes ripple-out {
+  0%   { opacity: 0.8; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(1.4); }
 }
 
 /* ---------- 合并反馈：震动 / 闪烁 ---------- */
