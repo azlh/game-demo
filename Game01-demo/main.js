@@ -427,6 +427,15 @@ regionCounts.forEach((count, ri) => {
     region.appendChild(createBlock(id, cfg, ri));
     nextId++;
   }
+
+  // 竖向滚轮转为区域内横向滚动（移动端/触控板均可查看显示不全的方块）
+  region.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      region.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, { passive: false });
+
   topArea.appendChild(region);
 });
 

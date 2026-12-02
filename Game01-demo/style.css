@@ -276,4 +276,37 @@ body {
   pointer-events: none;            /* 不阻挡拖拽 */
   z-index: 0;
 }
+
+/* ============ 移动端 / 竖屏：单列布局，区域内横向滑动查看 ============ */
+@media (max-width: 768px), (orientation: portrait) {
+  body { padding: 10px; }
+
+  .regions-grid {
+    grid-template-columns: 1fr;    /* 每行一个区域 */
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .region {
+    flex-wrap: nowrap;            /* 方块只保持一行 */
+    overflow-x: auto;             /* 显示不全的横向滑动 */
+    overflow-y: hidden;
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .region-label {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0 10px 0 0;
+    align-self: center;
+  }
+
+  .region .block {
+    flex: 0 0 auto;               /* 方块不被压缩，按原尺寸横向排列 */
+  }
+
+  .drop-zone { min-height: 200px; }
+}
 /* （注：内容由AI生成） */
