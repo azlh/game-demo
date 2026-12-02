@@ -230,6 +230,32 @@ body {
   100% { opacity: 0; transform: rotate(var(--rot, 45deg)) scale(1.1); }
 }
 
+/* ---------- 合并反馈：震动 / 闪烁 ---------- */
+
+/* 不可合并：左右震动 */
+.shake {
+  animation: shake 0.32s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+/* 合并成功：白色高亮闪烁 */
+.merge-flash {
+  animation: merge-flash 0.26s ease-out;
+}
+
+@keyframes merge-flash {
+  0%   { filter: brightness(1); }
+  45%  { filter: brightness(2.2); }
+  100% { filter: brightness(1); }
+}
+
 /* 底部长条空白区：虚线边框 */
 .drop-zone {
   position: relative;
