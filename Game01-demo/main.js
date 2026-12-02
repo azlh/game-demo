@@ -1,6 +1,9 @@
 // 12 个区域各自的方块数量（合计 128）
 const regionCounts = [15, 9, 15, 11, 10, 9, 11, 8, 10, 11, 9, 10];
 
+// 12 个区域名称（按顺序）
+const regionNames = ['人', '首', '身', '天', '地', '卉', '虫', '衣', '食', '住', '行', '器'];
+
 // =====================================================================
 // 一、方块配置表
 //   char   : 方块内部显示的汉字；不填则显示原编号
@@ -416,7 +419,7 @@ regionCounts.forEach((count, ri) => {
   const region = document.createElement('div');
   region.className = 'region';
   region.dataset.index = ri;
-  region.innerHTML = `<div class="region-label">区域 ${ri + 1}（${count}）</div>`;
+  region.innerHTML = `<div class="region-label">[${regionNames[ri]}]</div>`;
 
   for (let k = 0; k < count; k++) {
     const id = nextId;
@@ -442,6 +445,7 @@ function onPointerDown(e) {
   const fromRegion = !!src.closest('.region');
 
   let block;
+  let initLeft, initTop;   // 区内方块拖拽前的初始坐标（用于不可合并时弹回）
   if (fromRegion) {
     // 规则 1：从区域拿出是“复制”——原方块保留，拖拽副本
     block = createBlock(src.dataset.id, cfg, src.dataset.home);
@@ -451,10 +455,16 @@ function onPointerDown(e) {
     block.style.zIndex = 1000;
     app.appendChild(block);
   } else {
-    // 底部区里已有副本：直接拖动本体，并临时挂起常驻特效
+    // 底部区已有副本：拖动本体，临时挂到 app 下统一坐标系，并挂起常驻特效
     block = src;
     stopAmbient(block);
+    initLeft = block.style.left;
+    initTop = block.style.top;
+    block.style.position = 'absolute';
+    block.style.left = `${rect.left - appRect.left}px`;
+    block.style.top = `${rect.top - appRect.top}px`;
     block.style.zIndex = 1000;
+    app.appendChild(block);
   }
 
   if (effect) effect.start(block);
@@ -464,6 +474,7 @@ function onPointerDown(e) {
     offsetX: e.clientX - rect.left,
     offsetY: e.clientY - rect.top,
     fromRegion,
+    initLeft, initTop,
   };
 
   try { block.setPointerCapture(e.pointerId); } catch (_) {}
@@ -515,9 +526,22 @@ function onPointerUp(e) {
       doMerge(block, target, merge);
       drag = null;
       return;
-    } else {
-      rejectMerge(block, target);
     }
+    // 不可合并：双方震动，拖拽方块弹回拖拽前的区内初始坐标
+    rejectMerge(block, target);
+    if (drag.initLeft != null) {
+      block.style.position = 'absolute';
+      block.style.left = drag.initLeft;
+      block.style.top = drag.initTop;
+      block.style.zIndex = 10;
+      dropZone.appendChild(block);
+      if (effect) startAmbient(block, effect);
+    } else {
+      placeInZone(block, e, offsetX, offsetY);
+      if (effect) startAmbient(block, effect);
+    }
+    drag = null;
+    return;
   }
 
   // 普通摆放：放入底部区并启动常驻特效
