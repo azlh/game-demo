@@ -14,6 +14,11 @@
     <!-- 底部虚线空白区：可自由摆放；拖到区外自动归位 -->
     <div id="dropZone" class="drop-zone">
       <div class="zone-hint">摆放区：把方块拖到这里可自由摆放</div>
+      <!-- 右上角两个工具方块：🚮 清空摆放区；✂ 拖到合成字上可拆回两个原方块 -->
+      <div class="zone-tools">
+        <div class="tool-btn" id="toolTrash" title="清空摆放区">🚮</div>
+        <div class="tool-btn" id="toolScissors" title="拖到合成方块上，可把它拆回两个原方块">✂️</div>
+      </div>
     </div>
 
     <!-- 特效粒子层：纯代码生成的粒子挂在这里，pointer-events:none 不阻挡拖拽 -->
